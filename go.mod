@@ -1,4 +1,4 @@
-module todo-proto
+module github.com/12059976534/todo-proto
 
 go 1.26.0
 
