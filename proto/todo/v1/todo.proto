@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package todo.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "github.com/andri/todo-grpc/gen/go/todo/v1;todov1";
+
+service TodoService {
+  rpc CreateTodo(CreateTodoRequest) returns (Todo) {
+    option (google.api.http) = {
+      post: "/v1/todos"
+      body: "*"
+    };
+  }
+
+  rpc ListTodos(ListTodosRequest) returns (ListTodosResponse) {
+    option (google.api.http) = {
+      get: "/v1/todos"
+    };
+  }
+
+  rpc CompleteTodo(CompleteTodoRequest) returns (Todo) {
+    option (google.api.http) = {
+      patch: "/v1/todos/{id}/complete"
+      body: "*"
+    };
+  }
+}
+
+message Todo {
+  string id = 1;
+  string title = 2;
+  bool completed = 3;
+}
+
+message CreateTodoRequest {
+  string title = 1;
+}
+
+message ListTodosRequest {}
+
+message ListTodosResponse {
+  repeated Todo todos = 1;
+}
+
+message CompleteTodoRequest {
+  string id = 1;
+}
+
